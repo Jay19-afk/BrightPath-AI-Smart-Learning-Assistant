@@ -86,13 +86,47 @@ Set `API_BASE` to your deployed Worker URL. Do not add an API endpoint such as `
 
 The Worker URL is public. Do not put passwords, account tokens, or private API keys in frontend files or in this repository.
 
-The backend uses an allowed-origin list in `backend/worker.js`. Add the exact origin of your deployed frontend website to `ALLOWED_ORIGINS`.
+The backend uses an allowed-origin list in `backend/worker.js`. Add the exact origin of each frontend environment to `ALLOWED_ORIGINS`.
 
-For example, a GitHub Pages website may use an origin such as `https://username.github.io`. Replace `username` with the actual GitHub username. Do not include the repository path after the domain.
+For local VS Code Live Server development, the origin may be:
 
-The local development origin `http://localhost:8000` can also be included for local testing.
+```text
+http://127.0.0.1:5500
+```
+
+For a local Python HTTP server, it may be:
+
+```text
+http://localhost:8000
+```
+
+For GitHub Pages, use the website origin, for example:
+
+```text
+https://username.github.io
+```
+
+Replace `username` with the actual GitHub username. Do not include the repository path after the domain.
+
+Origins must match exactly, including the protocol, hostname, and port.
 
 ## 7. Running the Project Locally
+
+### Option A: VS Code Live Server
+
+1. Open the project folder in Visual Studio Code.
+2. Install or enable the Live Server extension.
+3. Open `index.html`.
+4. Right-click and select **Open with Live Server**.
+5. The local website may open at:
+
+```text
+http://127.0.0.1:5500/index.html
+```
+
+6. Make sure `http://127.0.0.1:5500` is included in the Worker's `ALLOWED_ORIGINS` list.
+
+### Option B: Python HTTP Server
 
 1. Download or clone the project repository.
 2. Check that `config.js` contains the correct Worker URL.
@@ -106,7 +140,7 @@ python -m http.server 8000
 
 6. Open `http://localhost:8000` in your browser.
 
-The frontend sends requests to the deployed Cloudflare Worker.
+Both methods use the deployed Cloudflare Worker as the backend.
 
 ## 8. Backend Deployment
 
@@ -122,6 +156,8 @@ npx wrangler deploy
 The Worker requires a Cloudflare Workers AI binding named exactly `AI`.
 
 The deployed Worker provides the `/api/chat`, `/api/quiz`, and `/api/notes` endpoints.
+
+Changes committed to GitHub do not automatically update the deployed Worker unless automatic deployment has been configured. Otherwise, deploy the updated Worker separately.
 
 ## 9. Frontend Deployment
 
@@ -165,7 +201,7 @@ Only mark additional tests as complete after checking them.
 - Each chat question is sent separately, so the AI does not remember earlier questions in the conversation.
 - Chat messages, quizzes, and notes are not saved after the page is reloaded.
 - The prototype does not currently have student accounts or saved learning progress.
-- The backend uses an allowed-origin list to restrict browser-based cross-origin access. The deployed website's origin must be included in that list.
+- The backend uses an allowed-origin list to restrict browser-based cross-origin access. Each frontend origin must be included in that list.
 - CORS restrictions are not authentication and do not prevent all direct requests from scripts or other non-browser clients.
 - Backend rate limiting has not yet been implemented.
 - The application supports basic text formatting such as headings, bullet points, and bold text.
