@@ -1,0 +1,6 @@
+name = "ai-smart-learning-assistant"
+main = "backend/worker.js"
+compatibility_date = "2026-12-11"
+
+[ai]
+binding = "AI"

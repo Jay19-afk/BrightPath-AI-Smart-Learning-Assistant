@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A friendly AI study helper that explains topics, creates quizzes and writes revision notes.">
+<title>BrightPath – AI Smart Learning Assistant</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bp-theme')||'dark'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home">✦ Bright<span>Path</span></a>
+  <nav aria-label="Main">
+    <a href="#home">🏠 <span>Home</span></a><a href="#learn">💬 <span>Ask</span></a><a href="#quiz">✏️ <span>Quiz</span></a><a href="#notes">📝 <span>Notes</span></a>
+  </nav>
+  <button id="themeButton" class="ghost" type="button"></button>
+</header>
+<main id="main" tabindex="-1">
+  <section id="home" class="view">
+    <h1>Understand it. Practise it. Remember it.</h1>
+    <p class="lead">BrightPath is your study helper. Follow the path, or jump to the step you need.</p>
+    <ol class="path">
+      <li><a href="#learn"><b>1. Ask</b> Get a question explained in easy steps.</a></li>
+      <li><a href="#quiz"><b>2. Practise</b> Try a five-question quiz.</a></li>
+      <li><a href="#notes"><b>3. Revise</b> Make short notes to remember it.</a></li>
+    </ol>
+    <h2>Start with a subject</h2>
+    <div class="subjects">
+      <button type="button" data-prompt="Explain photosynthesis with a simple example.">🌿 Science</button>
+      <button type="button" data-prompt="Explain fractions with easy examples.">➗ Maths</button>
+      <button type="button" data-prompt="Explain nouns and give five examples.">📖 English</button>
+      <button type="button" data-prompt="What is a computer? Explain its main parts simply.">💻 Technology</button>
+    </div>
+  </section>
+
+  <div id="settings" class="settings">
+    <label>Explain in <select id="languageSelect"><option>English</option><option>Hindi</option><option>Marathi</option></select></label>
+    <label>Style <select id="levelSelect"><option value="Simple">Super simple</option><option value="Normal">Balanced</option><option value="Detailed">More detailed</option></select></label>
+  </div>
+
+  <section id="learn" class="view">
+    <h1>Ask your learning buddy</h1>
+    <div class="card">
+      <div id="chatMessages" class="messages" role="log" aria-live="polite"></div>
+      <div id="chips" class="chips">
+        <button type="button" data-prompt="Why is the sky blue?">Why is the sky blue?</button>
+        <button type="button" data-prompt="Explain gravity with an example.">What is gravity?</button>
+        <button type="button" data-prompt="How do I calculate 15% of 200?">Help with percentages</button>
+      </div>
+      <form id="chatForm">
+        <label for="questionInput">Your question</label>
+        <textarea id="questionInput" rows="2" maxlength="1200" placeholder="Type your question here…" required></textarea>
+        <div class="row"><small>Enter sends, Shift + Enter adds a line. <span id="charCount">0 / 1200</span></small>
+          <button id="clearChat" class="ghost" type="button">New chat</button><button id="sendButton" class="primary">Send</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <h1>Practice quiz</h1>
+    <form id="quizForm" class="card">
+      <label for="quizTopic">What topic should we practise?</label>
+      <input id="quizTopic" maxlength="120" required placeholder="For example: solar system">
+      <button class="primary">Create quiz</button>
+    </form>
+    <div id="quizArea" aria-live="polite"><p class="empty">🧠 Your five questions will appear here.</p></div>
+  </section>
+
+  <section id="notes" class="view">
+    <h1>Revision notes</h1>
+    <form id="notesForm" class="card">
+      <label for="notesTopic">Which topic are you revising?</label>
+      <input id="notesTopic" maxlength="120" required placeholder="For example: water cycle">
+      <button class="primary">Make notes</button>
+    </form>
+    <div id="notesArea" aria-live="polite"><p class="empty">📚 Your notes will appear here.</p></div>
+  </section>
+  <p class="disclaimer">AI can make mistakes. Check important answers with your teacher or textbook, and don’t type personal details.</p>
+</main>
+<footer>BrightPath · A student capstone project for SDG 4: Quality Education</footer>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
